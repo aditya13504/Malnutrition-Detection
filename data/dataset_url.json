@@ -1,0 +1,27 @@
+{
+  "datasets": [
+    {
+      "name": "Malnutrition vs Nutrition (Primary Dataset)",
+      "source": "Kaggle",
+      "author": "Hasib Abdullah (hasib99)",
+      "url": "https://www.kaggle.com/datasets/hasib99/malnutrition-vs-nutrition",
+      "kaggle_command": "kaggle datasets download -d hasib99/malnutrition-vs-nutrition",
+      "total_images": 3000,
+      "classes": {
+        "Malnutrition": 1000,
+        "Nutrition": 2000
+      },
+      "image_format": "JPG",
+      "resolution": "Variable (will be resized to 224x224)",
+      "license": "CC0: Public Domain",
+      "usage": "Primary training dataset",
+      "status": "ACTIVE",
+      "notes": [
+        "Used in Nature Scientific Reports paper (98.49% accuracy)",
+        "Binary classification: Malnutrition vs Healthy",
+        "Diverse skin tones and ages (1-5 years)",
+        "Real-world images from medical contexts"
+      ]
+    }
+  ]
+}

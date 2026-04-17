@@ -1,0 +1,73 @@
+training:
+  augmentation_strength: 0.8
+
+experiment:
+  name: "malnutrition_detection_v1"
+  description: "ResNet-50 + CBAM + Multi-Modal + Multi-Task"
+  seed: 42
+
+model:
+  num_classes: 2
+  pretrained: true
+  use_multimodal: true
+
+data:
+  data_dir: "data/processed"
+  batch_size: 32
+  num_workers: 4
+  pin_memory: true
+
+training:
+  num_epochs: 50
+  mixed_precision: true
+  gradient_clip: 1.0
+  
+  optimizer:
+    type: "AdamW"
+    lr: 0.0005  
+    weight_decay: 0.05  
+    betas: [0.9, 0.999]
+    eps: 1.0e-08
+  
+  scheduler:
+    type: "ReduceLROnPlateau"  
+    mode: "max"
+    factor: 0.5
+    patience: 5
+    min_lr: 1.0e-07
+  
+  loss:
+    focal_alpha: [1.1866, 0.8641]
+    focal_gamma: 2.0
+    task_weights:
+      severity: 0.7
+      confidence: 0.2
+      explainability: 0.1
+
+validation:
+  frequency: 1  
+  save_best_only: true
+  monitor: "val_f1_score"
+  mode: "max"
+
+early_stopping:
+  patience: 12  
+  min_delta: 0.005  
+  enabled: true
+  monitor: "val_f1_score"
+  mode: "max"
+
+checkpointing:
+  save_dir: "models/checkpoints"
+  save_frequency: 5  
+  keep_last_n: 3 
+
+logging:
+  log_dir: "logs/training"
+  tensorboard: true
+  wandb: false
+  print_frequency: 10 
+
+paths:
+  checkpoint: null
+  pretrained: null
